@@ -59,6 +59,12 @@ export default function HomeScreen() {
             </Link.Menu>
           </Link.Menu>
         </Link>
+        <Link href="/player">
+          <Link.Trigger>Test</Link.Trigger>
+        </Link>
+        <Link href="/feed/test">
+          <Link.Trigger>Test</Link.Trigger>
+        </Link>
 
         <ThemedText>
           {`Tap the Explore tab to learn more about what's included in this starter app.`}
