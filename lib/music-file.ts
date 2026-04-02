@@ -38,6 +38,7 @@ export class MusicFile {
     }
 
     static async fromUri(uri: string) {
+        const pre = Date.now();
         // @ts-ignore - Library's types fucking suck :(
         const data = await MusicInfo.getMusicInfoAsync(uri, {
             title: true,
@@ -46,6 +47,10 @@ export class MusicFile {
             genre: true,
             picture: true,
         });
+
+        const post = Date.now();
+        console.log(post - pre);
+
         if (!data) {
             throw new Error(`File ${uri} could not be parsed`);
         }

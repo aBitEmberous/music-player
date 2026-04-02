@@ -13,16 +13,19 @@ import { PlayerContextProvider } from "@/context/playerContext";
 import { PlayerFullscreen } from "@/components/player/fullscreen/player-fullscreen";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useEffect } from "react";
+import { useMigrations } from "drizzle-orm/expo-sqlite/migrator";
+import { db } from "@/lib/db";
+import migrations from "../drizzle/migrations";
 
 export const unstable_settings = {
     anchor: "(tabs)",
 };
 
 export default function RootLayout() {
+    const { success, error } = useMigrations(db, migrations);
     const colorScheme = useColorScheme();
 
+    console.log(success, error);
     return (
         <ThemeProvider
             value={colorScheme === "dark" ? DarkTheme : DefaultTheme}

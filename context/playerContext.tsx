@@ -33,7 +33,6 @@ export function PlayerContextProvider(props: { children: ReactNode }) {
         });
         setIsAudioActiveAsync(true);
     }, []);
-
     // TODO: Fix android background playback
     //https://expo.canny.io/feature-requests/p/expo-audio
 
