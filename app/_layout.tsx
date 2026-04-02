@@ -16,6 +16,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useMigrations } from "drizzle-orm/expo-sqlite/migrator";
 import { db } from "@/lib/db";
 import migrations from "../drizzle/migrations";
+import { NAV_THEME } from "@/lib/theme";
 
 export const unstable_settings = {
     anchor: "(tabs)",
@@ -28,7 +29,7 @@ export default function RootLayout() {
     console.log(success, error);
     return (
         <ThemeProvider
-            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+            value={colorScheme === "dark" ? NAV_THEME.dark : NAV_THEME.light}
         >
             <PlayerContextProvider>
                 <GestureHandlerRootView>
@@ -43,15 +44,6 @@ export default function RootLayout() {
                                 options={{
                                     presentation: "modal",
                                     title: "Modal",
-                                }}
-                            />
-                            <Stack.Screen
-                                name="player"
-                                options={{
-                                    headerShown: false,
-                                    presentation: "modal",
-                                    gestureEnabled: true,
-                                    gestureDirection: "vertical",
                                 }}
                             />
                         </Stack>

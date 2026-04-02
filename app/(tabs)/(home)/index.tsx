@@ -4,22 +4,15 @@ import { ThemedText } from "@/components/themed-text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Import } from "@/components/import_test/import";
 import { Button } from "@/components/ui/button";
-import { storage } from "@/lib/storage";
-import { updateSongLibrary } from "@/lib/fetchers/songs";
+import { reloadLibrary } from "@/lib/library";
 
 export default function Home() {
     return (
         <SafeAreaView style={styles.container} className={"bg-background"}>
             <ScrollView style={styles.content}>
-                <Link href={"/test"}>
-                    <Link.Trigger>
-                        <ThemedText>Home</ThemedText>
-                    </Link.Trigger>
-                </Link>
-
                 <Import />
 
-                <Button onPress={updateSongLibrary}>
+                <Button onPress={reloadLibrary}>
                     <ThemedText>Reload</ThemedText>
                 </Button>
 
@@ -29,7 +22,7 @@ export default function Home() {
                     </Link.Trigger>
                 </Link>
 
-                <View className={" mb-8 md:mb-20"} />
+                <View className={"mb-8 md:mb-20"} />
             </ScrollView>
         </SafeAreaView>
     );

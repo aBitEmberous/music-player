@@ -28,6 +28,14 @@ export const playlist_song = sqliteTable("playlist_song", {
         .notNull(),
 });
 
+export const album = sqliteTable("album", {
+    id: int().notNull().primaryKey({ autoIncrement: true }),
+    name: text().notNull(),
+    thumbnail_uri: text(),
+});
+
+// analytics
+
 export const song_analytics = sqliteTable("song_analytics", {
     song_id: int()
         .references(() => song.id, { onDelete: "cascade" })

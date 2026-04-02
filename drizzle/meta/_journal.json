@@ -15,6 +15,13 @@
       "when": 1775158801250,
       "tag": "0001_futuristic_mephisto",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1775166481176,
+      "tag": "0002_glossy_sunspot",
+      "breakpoints": true
     }
   ]
 }

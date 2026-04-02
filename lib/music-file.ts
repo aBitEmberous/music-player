@@ -2,6 +2,7 @@ import MusicInfo from "expo-music-info-2/MusicInfo";
 import { MusicMetadata } from "@/types";
 
 import { Directory, File, Paths } from "expo-file-system";
+import { doesSongExist } from "@/lib/fetchers/songs";
 
 export interface MusicFileData {
     uri: string;
@@ -39,6 +40,8 @@ export class MusicFile {
 
     static async fromUri(uri: string) {
         const pre = Date.now();
+
+        if (doesSongExist(uri)) return;
         // @ts-ignore - Library's types fucking suck :(
         const data = await MusicInfo.getMusicInfoAsync(uri, {
             title: true,

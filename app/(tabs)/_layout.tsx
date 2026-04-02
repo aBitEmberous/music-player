@@ -44,6 +44,19 @@ export default function TabLayout() {
                     }}
                 />
                 <Tabs.Screen
+                    name="(library)"
+                    options={{
+                        title: "Library",
+                        tabBarIcon: ({ color }) => (
+                            <IconSymbol
+                                size={28}
+                                name="music.note.list"
+                                color={color}
+                            />
+                        ),
+                    }}
+                />
+                <Tabs.Screen
                     name={"(playlists)"}
                     options={{
                         title: "Playlists",

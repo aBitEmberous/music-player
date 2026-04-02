@@ -23,7 +23,8 @@ export function CurrentTrackFullscreen() {
 
     const currentTime = useSharedValue(status.currentTime);
     const trackBackground = useThemeColor({}, "accent");
-    const color = useThemeColor({}, "foreground");
+    const color = THEME.dark.foreground;
+    const themeColor = useThemeColor({}, "foreground");
 
     useEffect(() => {
         currentTime.value = status.currentTime;
@@ -55,10 +56,14 @@ export function CurrentTrackFullscreen() {
 
             <View className={"flex flex-col gap-4"}>
                 <View>
-                    <ThemedText type={"subtitle"} className={"line-clamp-1"}>
+                    <ThemedText
+                        lightColor={color}
+                        type={"subtitle"}
+                        className={"line-clamp-1"}
+                    >
                         {metaData?.title}
                     </ThemedText>
-                    <ThemedText className={"line-clamp-1"}>
+                    <ThemedText className={"line-clamp-1"} lightColor={color}>
                         {metaData?.artist}
                     </ThemedText>
                 </View>
@@ -77,7 +82,7 @@ export function CurrentTrackFullscreen() {
                         color={"rgba(255,255,255,0.75)"}
                     />
                     <View className={"flex flex-row justify-between"}>
-                        <ThemedText>
+                        <ThemedText lightColor={color}>
                             {status.playing
                                 ? format(
                                       new Date(status.currentTime * 1000),
@@ -85,7 +90,7 @@ export function CurrentTrackFullscreen() {
                                   )
                                 : "--:--"}
                         </ThemedText>
-                        <ThemedText>
+                        <ThemedText lightColor={color}>
                             {format(new Date(status.duration * 1000), "mm:ss")}
                         </ThemedText>
                     </View>
@@ -137,19 +142,23 @@ export function CurrentTrackFullscreen() {
                                       : "none")
                         }
                     >
-                        <IconSymbol size={24} color={color} name={"repeat"} />
+                        <IconSymbol
+                            size={24}
+                            color={themeColor}
+                            name={"repeat"}
+                        />
                     </Button>
                     <Button className={'grow h-auto"'} variant={"outline"}>
                         <IconSymbol
                             size={24}
-                            color={color}
+                            color={themeColor}
                             name={"list.dash"}
                         />
                     </Button>
                     <Button className={'grow h-auto"'} variant={"outline"}>
                         <IconSymbol
                             size={24}
-                            color={color}
+                            color={themeColor}
                             name={"captions.bubble.fill"}
                         />
                     </Button>

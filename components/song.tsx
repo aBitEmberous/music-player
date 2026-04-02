@@ -28,17 +28,17 @@ export function Song({ song }: SongProps) {
         <HapticTab onPress={handlePlay}>
             <View
                 className={
-                    "flex flex-row gap-6 items-center justify-between overflow-hidden w-max-full"
+                    "flex flex-row gap-2 items-center justify-between overflow-hidden w-max-full"
                 }
             >
-                <View className={"flex flex-row gap-6"}>
+                <View className={"flex flex-row gap-4"}>
                     <Image
                         source={song.metaData?.picture?.uri}
                         className={"w-14 h-14 rounded-md"}
                         style={{ width: 48, height: 48 }}
                     />
 
-                    <View className={"w-[70%]"}>
+                    <View className={"w-[75%]"}>
                         <ThemedText
                             type="default"
                             className={"font-bold line-clamp-1"}

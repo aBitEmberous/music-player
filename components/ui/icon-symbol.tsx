@@ -31,6 +31,7 @@ const MAPPING = {
     "list.dash": "playlist-play",
     "captions.bubble.fill": "lyrics",
     ellipsis: "menu",
+    "music.note.list": "library-music",
 } as IconMapping;
 
 /**
