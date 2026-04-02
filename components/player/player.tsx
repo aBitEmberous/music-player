@@ -18,7 +18,7 @@ export function Player() {
             <ThemedView
                 colorName={"accent"}
                 className={
-                    "p-2 rounded-xl w-full h-auto flex flex-row overflow-hidden"
+                    "p-2 rounded-xl w-full h-auto flex flex-row overflow-hidden items-center"
                 }
             >
                 <CurrentTrack />
