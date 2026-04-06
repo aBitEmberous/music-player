@@ -53,6 +53,7 @@ export class MusicFile {
 
         const post = Date.now();
         console.log(post - pre);
+        console.log(data.title);
 
         if (!data) {
             throw new Error(`File ${uri} could not be parsed`);

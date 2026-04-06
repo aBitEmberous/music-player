@@ -60,12 +60,11 @@ export function PlayerContextProvider(props: { children: ReactNode }) {
     }, [currentSong]);
 
     useEffect(() => {
-        //TODO: Fix skipping on start play.
-        if (!player.playing && playbackActive) {
+        if (status.didJustFinish && playbackActive) {
             nextSong();
             handlePlay();
         }
-    }, [status.playing, playbackActive]);
+    }, [playbackActive, status.didJustFinish]);
 
     // TODO: Fix android background playback
     //https://expo.canny.io/feature-requests/p/expo-audio
