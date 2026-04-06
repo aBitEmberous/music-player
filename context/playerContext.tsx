@@ -60,6 +60,7 @@ export function PlayerContextProvider(props: { children: ReactNode }) {
     }, [currentSong]);
 
     useEffect(() => {
+        //TODO: Fix skipping on start play.
         if (!player.playing && playbackActive) {
             nextSong();
             handlePlay();
