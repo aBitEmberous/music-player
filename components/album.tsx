@@ -2,6 +2,7 @@ import { View } from "react-native";
 import { Image } from "expo-image";
 import { ThemedText } from "@/components/themed-text";
 import { Link } from "expo-router";
+import { THUMBNAIL_PATH } from "@/lib/constants";
 
 interface AlbumProps {
     album: {
@@ -17,7 +18,7 @@ export function Album({ album }: AlbumProps) {
             <View className={"overflow-hidden w-full rounded-md aspect-square"}>
                 <Link href={`/album/${album.id}`}>
                     <Image
-                        source={album.thumbnail_uri!}
+                        source={THUMBNAIL_PATH + album.thumbnail_uri!}
                         className={"rounded-md"}
                         style={{ width: "100%", height: "100%" }}
                     />

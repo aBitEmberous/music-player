@@ -1,10 +1,9 @@
 import { usePlayerContext } from "@/context/playerContext";
 import { MusicFile } from "@/lib/music-file";
+import { usePlayerStore } from "@/hooks/data/usePlayerStore";
 
 export function useCurrentSongMetadata() {
-    const { player } = usePlayerContext();
+    const currentSong = usePlayerStore((state) => state.currentSong);
 
-    return player.sources[player.currentIndex] !== undefined
-        ? MusicFile.retrieveMetaData(player.sources[player.currentIndex].name!)
-        : undefined;
+    return currentSong?.metaData;
 }

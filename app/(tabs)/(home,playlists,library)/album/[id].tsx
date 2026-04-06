@@ -7,6 +7,12 @@ import { getAlbum, getAlbumSongs } from "@/lib/fetchers/albums";
 import { ScrollView, View } from "react-native";
 import { Song } from "@/components/song";
 import { Image } from "expo-image";
+import { AlbumArt } from "@/components/library/album-art";
+import { PlaySongList } from "@/components/play-song-list";
+import { THUMBNAIL_PATH } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
+import { IconSymbol } from "@/components/ui/icon-symbol";
+import { PlaylistShuffle } from "@/components/playlist-shuffle";
 
 export default function AlbumPage() {
     const { id } = useLocalSearchParams();
@@ -40,20 +46,15 @@ function AlbumPageInner({ album_name, thumbnail_uri }: AlbumPageInnerProps) {
     if (!data) return;
 
     return (
-        <ScrollView contentContainerClassName={"gap-3 pb-32 p-4"}>
+        <ScrollView contentContainerClassName={"gap-2 pb-16 p-4"}>
             <View
                 className={"flex flex-col w-full items-center"}
                 style={{ flex: 1 }}
             >
-                <View className={"overflow-hidden rounded-md"}>
-                    <Image
-                        source={thumbnail_uri}
-                        style={{ width: 16 * 16, height: 16 * 16 }}
-                    />
-                </View>
+                <AlbumArt source={THUMBNAIL_PATH + thumbnail_uri} />
             </View>
 
-            <View className={"flex flex-row justify-center mb-8"}>
+            <View className={"flex flex-row justify-center"}>
                 <View className={" w-full pl-4 pr-4"}>
                     <ThemedText
                         type={"subtitle"}
@@ -65,13 +66,29 @@ function AlbumPageInner({ album_name, thumbnail_uri }: AlbumPageInnerProps) {
                         type={"default"}
                         className={"line-clamp-1 text-center"}
                     >
-                        {data && data[0].metaData.artist}
+                        {data.length > 0 && data[0].metaData.artist}
                     </ThemedText>
                 </View>
             </View>
-            {data.map((d) => (
-                <Song song={d} key={d.uri} />
-            ))}
+            <View
+                className={
+                    " mb-8 flex flex-row justify-start items-center w-full gap-4"
+                }
+            >
+                <PlaySongList songList={data} />
+                <PlaylistShuffle songList={data} />
+            </View>
+
+            <View className={"flex flex-col gap-2"}>
+                {data.map((d, i) => (
+                    <Song
+                        song={d}
+                        key={d.uri}
+                        songList={data}
+                        currentSongIndex={i}
+                    />
+                ))}
+            </View>
         </ScrollView>
     );
 }

@@ -5,9 +5,10 @@ import { Directory, Paths } from "expo-file-system";
 import { eq } from "drizzle-orm";
 import { getAlbumsFromSongs } from "@/lib/fetchers/albums";
 import { mapRecordToAppFormat } from "@/lib/helpers";
+import { SONGS_PATH, THUMBNAIL_PATH } from "@/lib/constants";
 
 export function doesSongExist(uri: string) {
-    console.log(uri);
+    uri = uri.replace(SONGS_PATH, "");
     return (
         db
             .select({ id: song.id })
@@ -24,7 +25,8 @@ export async function getAllSongs() {
 }
 
 export async function updateSongLibrary() {
-    const dir = new Directory(Paths.document, "songs");
+    const dir = new Directory(SONGS_PATH);
+    dir.create({ idempotent: true });
     const results = dir.list();
 
     for (const res of results) {
@@ -33,15 +35,17 @@ export async function updateSongLibrary() {
 
         if (!data) continue;
 
-        console.log("new: " + data.metaData.title);
         await db.insert(song).values({
             title: data.metaData.title || "Unknown",
             artist: data.metaData.artist || "Unknown Artist",
             album: data.metaData.album || "Unknown",
             genre: data.metaData.genre,
             thumbnail_description: data.metaData.picture?.description,
-            thumbnail_uri: data.metaData.picture?.uri,
-            song_uri: data.uri,
+            thumbnail_uri: data.metaData.picture?.uri.replace(
+                THUMBNAIL_PATH,
+                "",
+            ),
+            song_uri: data.uri.replace(SONGS_PATH, ""),
         });
     }
 }

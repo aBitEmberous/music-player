@@ -60,7 +60,6 @@ export class MusicFile {
 
         const dir = new Directory(Paths.document, "thumbnails");
         dir.create({ idempotent: true });
-
         const thumbnailFile = new File(dir, `${data.artist}-${data.title}.jpg`);
         thumbnailFile.create({ overwrite: true });
 

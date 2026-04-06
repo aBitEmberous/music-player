@@ -2,8 +2,14 @@
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { SymbolWeight, SymbolViewProps } from "expo-symbols";
+import { IconSymbol as IOSIcon } from "@/components/ui/icon-symbol.ios";
 import { ComponentProps } from "react";
-import { OpaqueColorValue, type StyleProp, type TextStyle } from "react-native";
+import {
+    OpaqueColorValue,
+    Platform,
+    type StyleProp,
+    type TextStyle,
+} from "react-native";
 
 type IconMapping = Record<
     //@ts-ignore
@@ -23,10 +29,10 @@ const MAPPING = {
     "chevron.left.forwardslash.chevron.right": "code",
     "chevron.right": "chevron-right",
     "chevron.left": "chevron-left",
-    pause: "pause",
-    play: "play-arrow",
-    forward: "fast-forward",
-    backward: "fast-rewind",
+    "pause.fill": "pause",
+    "play.fill": "play-arrow",
+    "forward.fill": "fast-forward",
+    "backward.fill": "fast-rewind",
     repeat: "loop",
     "list.dash": "playlist-play",
     "captions.bubble.fill": "lyrics",
@@ -52,12 +58,13 @@ export function IconSymbol({
     weight?: SymbolWeight;
 }) {
     return (
-        <MaterialIcons
-            color={color}
-            size={size}
-            //@ts-ignore
-            name={MAPPING[name]}
-            style={style}
-        />
+        <>
+            <MaterialIcons
+                color={color}
+                size={size}
+                //@ts-ignore
+                name={MAPPING[name]}
+            />
+        </>
     );
 }

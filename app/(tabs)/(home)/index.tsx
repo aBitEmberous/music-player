@@ -5,8 +5,11 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Import } from "@/components/import_test/import";
 import { Button } from "@/components/ui/button";
 import { reloadLibrary } from "@/lib/library";
+import { usePlayerContext } from "@/context/playerContext";
+import { usePlayerStore } from "@/hooks/data/usePlayerStore";
 
 export default function Home() {
+    const current = usePlayerStore((state) => state.currentSong);
     return (
         <SafeAreaView style={styles.container} className={"bg-background"}>
             <ScrollView style={styles.content}>
@@ -21,6 +24,7 @@ export default function Home() {
                         <ThemedText>All Songs</ThemedText>
                     </Link.Trigger>
                 </Link>
+                <ThemedText>{JSON.stringify(current, null, 2)}</ThemedText>
 
                 <View className={"mb-8 md:mb-20"} />
             </ScrollView>

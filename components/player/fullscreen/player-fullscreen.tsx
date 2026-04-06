@@ -18,6 +18,8 @@ import { useThemeColor } from "@/hooks/use-theme-color";
 import { useCurrentSongMetadata } from "@/hooks/useCurrentSongMetadata";
 import { FastAverageColor } from "fast-average-color";
 import { getAverageColor } from "@somesoap/react-native-image-palette";
+import { useSharedValue } from "react-native-reanimated";
+import { THUMBNAIL_PATH } from "@/lib/constants";
 
 export function PlayerFullscreen() {
     const ref = useRef<BottomSheetModal>(null);
@@ -29,11 +31,11 @@ export function PlayerFullscreen() {
 
     useEffect(() => {
         async function run() {
-            const fac = new FastAverageColor();
-
             if (!metaData?.picture?.uri) return;
 
-            const color = await getAverageColor(metaData?.picture?.uri!);
+            const color = await getAverageColor(
+                THUMBNAIL_PATH + metaData?.picture?.uri!,
+            );
             setBg(color);
         }
         run();
@@ -63,9 +65,10 @@ export function PlayerFullscreen() {
                 }
             }}
             backgroundStyle={{
-                ...styles.background,
-                backgroundColor: bg,
-                experimental_backgroundImage: "",
+                backgroundColor: bg || THEME.dark.background,
+                transitionProperty: "backgroundColor",
+                animationDelay: 1000,
+                animationTimingFunction: "ease-in-out",
             }}
             handleIndicatorStyle={{
                 ...styles.handleIndicator,

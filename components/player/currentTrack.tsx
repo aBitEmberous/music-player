@@ -2,15 +2,15 @@ import { usePlayerContext } from "@/context/playerContext";
 import { StyleSheet, View } from "react-native";
 import { ThemedText } from "@/components/themed-text";
 import { Button } from "@/components/ui/button";
-import { useAudioPlaylistStatus } from "expo-audio";
+import { useAudioPlayer, useAudioPlaylistStatus } from "expo-audio";
 import { MusicMetadata } from "@/types";
 import { MusicFile } from "@/lib/music-file";
 import { Image } from "expo-image";
 import { useCurrentSongMetadata } from "@/hooks/useCurrentSongMetadata";
+import { THUMBNAIL_PATH } from "@/lib/constants";
 
 export function CurrentTrack() {
     const { player, setShowFullscreenPlayer } = usePlayerContext();
-    const status = useAudioPlaylistStatus(player);
     const metaData = useCurrentSongMetadata();
 
     return (
@@ -22,9 +22,8 @@ export function CurrentTrack() {
             >
                 <View style={styles.content} className={"gap-4"}>
                     <Image
-                        source={metaData?.picture?.uri}
-                        className={"w-8 h-8"}
-                        style={{ width: 32, height: 32 }}
+                        source={THUMBNAIL_PATH + metaData?.picture?.uri}
+                        style={{ width: 42, height: 42 }}
                     />
                     <ThemedText className={"line-clamp-1 w-[80%]"}>
                         {metaData?.title}

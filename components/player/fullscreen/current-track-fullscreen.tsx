@@ -1,5 +1,5 @@
 import { usePlayerContext } from "@/context/playerContext";
-import { useAudioPlaylistStatus } from "expo-audio";
+import { useAudioPlayerStatus, useAudioPlaylistStatus } from "expo-audio";
 import { View } from "react-native";
 import { ThemedText } from "@/components/themed-text";
 import Slider from "@jellify-music/react-native-reanimated-slider";
@@ -16,13 +16,19 @@ import { Image } from "expo-image";
 import { useCurrentSongMetadata } from "@/hooks/useCurrentSongMetadata";
 import { AnimatedImage } from "react-native-reanimated/src/component/Image";
 import { HapticTab } from "@/components/haptic-tab";
+import { usePlayerStore } from "@/hooks/data/usePlayerStore";
+import { THUMBNAIL_PATH } from "@/lib/constants";
 
 export function CurrentTrackFullscreen() {
-    const { player } = usePlayerContext();
-    const status = useAudioPlaylistStatus(player);
+    const { player, handlePause, handlePlay } = usePlayerContext();
+    const status = useAudioPlayerStatus(player);
+
+    const previous = usePlayerStore((state) => state.previousSong);
+    const next = usePlayerStore((state) => state.nextSong);
+    const loop = usePlayerStore((state) => state.loopMode);
+    const playing = usePlayerStore((state) => state.playbackActive);
 
     const currentTime = useSharedValue(status.currentTime);
-    const trackBackground = useThemeColor({}, "accent");
     const color = THEME.dark.foreground;
     const themeColor = useThemeColor({}, "foreground");
 
@@ -41,11 +47,14 @@ export function CurrentTrackFullscreen() {
             >
                 <View className={"rounded-md overflow-hidden"}>
                     <AnimatedImage
-                        source={{ uri: metaData?.picture?.uri as string }}
+                        source={{
+                            uri: (THUMBNAIL_PATH +
+                                metaData?.picture?.uri) as string,
+                        }}
                         id={"fullscreen-album-art"}
                         style={{
-                            width: status.playing ? 20 * 16 : 16 * 16,
-                            height: status.playing ? 20 * 16 : 16 * 16,
+                            width: playing ? 20 * 16 : 16 * 16,
+                            height: playing ? 20 * 16 : 16 * 16,
                             transitionDuration: 250,
                             transitionTimingFunction: "ease-in-out",
                         }}
@@ -101,47 +110,48 @@ export function CurrentTrackFullscreen() {
                 >
                     <HapticTab
                         className={"p-0 w-auto h-auto"}
-                        onPress={() => player.previous()}
+                        onPress={() => previous()}
                     >
-                        <IconSymbol name={"backward"} color={color} size={64} />
+                        <IconSymbol
+                            name={"backward.fill"}
+                            color={color}
+                            size={64}
+                        />
                     </HapticTab>
                     <HapticTab
                         className={"p-0 w-auto h-auto"}
                         onPress={() => {
-                            status.playing ? player.pause() : player.play();
+                            status.playing ? handlePause() : handlePlay();
                         }}
                     >
                         {status.playing ? (
                             <IconSymbol
                                 size={64}
                                 color={color}
-                                name={"pause"}
+                                name={"pause.fill"}
                             />
                         ) : (
-                            <IconSymbol size={64} color={color} name={"play"} />
+                            <IconSymbol
+                                size={64}
+                                color={color}
+                                name={"play.fill"}
+                            />
                         )}
                     </HapticTab>
                     <HapticTab
                         className={"p-0 w-auto h-auto"}
-                        onPress={() => player.next()}
+                        onPress={() => next()}
                     >
-                        <IconSymbol name={"forward"} color={color} size={64} />
+                        <IconSymbol
+                            name={"forward.fill"}
+                            color={color}
+                            size={64}
+                        />
                     </HapticTab>
                 </View>
 
                 <View className={"flex flex-row gap-4 w-full"}>
-                    <Button
-                        variant={"outline"}
-                        className={`grow h-auto`}
-                        onPress={() =>
-                            (player.loop =
-                                status.loop === "none"
-                                    ? "all"
-                                    : status.loop === "all"
-                                      ? "single"
-                                      : "none")
-                        }
-                    >
+                    <Button variant={"outline"} className={`grow h-auto`}>
                         <IconSymbol
                             size={24}
                             color={themeColor}

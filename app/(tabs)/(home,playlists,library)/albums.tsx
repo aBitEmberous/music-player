@@ -4,11 +4,8 @@ import {
 } from "react-native-safe-area-context";
 import { ThemedText } from "@/components/themed-text";
 import { Header } from "@/components/header";
-import { AllSongsTemp } from "@/components/all-songs-temp";
-import { Suspense } from "react";
 import { useAllAlbums } from "@/hooks/data/songs/useAllAlbums";
 import { ScrollView, View } from "react-native";
-import { Song } from "@/components/song";
 import { Album } from "@/components/album";
 
 export default function Albums() {
