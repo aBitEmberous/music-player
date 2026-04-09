@@ -7,9 +7,6 @@ import { PlayerControls } from "@/components/player/playerControls";
 import { CurrentTrack } from "@/components/player/currentTrack";
 
 export function Player() {
-    const { player } = usePlayerContext();
-    const status = useAudioPlaylistStatus(player);
-
     return (
         <View
             style={styles.container}
@@ -18,7 +15,7 @@ export function Player() {
             <ThemedView
                 colorName={"accent"}
                 className={
-                    "p-2 rounded-xl w-full h-auto flex flex-row overflow-hidden items-center"
+                    "p-2 rounded-xl w-full h-auto flex flex-row overflow-hidden items-center pl-0 pr-0"
                 }
             >
                 <CurrentTrack />

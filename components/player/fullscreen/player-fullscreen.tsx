@@ -16,9 +16,7 @@ import {
 import { CurrentTrackFullscreen } from "@/components/player/fullscreen/current-track-fullscreen";
 import { useThemeColor } from "@/hooks/use-theme-color";
 import { useCurrentSongMetadata } from "@/hooks/useCurrentSongMetadata";
-import { FastAverageColor } from "fast-average-color";
 import { getAverageColor } from "@somesoap/react-native-image-palette";
-import { useSharedValue } from "react-native-reanimated";
 import { THUMBNAIL_PATH } from "@/lib/constants";
 
 export function PlayerFullscreen() {

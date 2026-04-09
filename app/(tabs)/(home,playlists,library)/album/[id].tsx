@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from "expo-router";
+import { Link, useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Header } from "@/components/header";
 import { ThemedText } from "@/components/themed-text";
@@ -10,9 +10,8 @@ import { Image } from "expo-image";
 import { AlbumArt } from "@/components/library/album-art";
 import { PlaySongList } from "@/components/play-song-list";
 import { THUMBNAIL_PATH } from "@/lib/constants";
-import { Button } from "@/components/ui/button";
-import { IconSymbol } from "@/components/ui/icon-symbol";
 import { PlaylistShuffle } from "@/components/playlist-shuffle";
+import { getFirstArtist } from "@/lib/utils";
 
 export default function AlbumPage() {
     const { id } = useLocalSearchParams();
@@ -62,12 +61,16 @@ function AlbumPageInner({ album_name, thumbnail_uri }: AlbumPageInnerProps) {
                     >
                         {album_name}
                     </ThemedText>
-                    <ThemedText
-                        type={"default"}
-                        className={"line-clamp-1 text-center"}
+                    <Link
+                        href={`/artist/${getFirstArtist((data.length > 0 && data[0].metaData.artist) || "")}`}
                     >
-                        {data.length > 0 && data[0].metaData.artist}
-                    </ThemedText>
+                        <ThemedText
+                            type={"default"}
+                            className={"line-clamp-1 text-center"}
+                        >
+                            {data.length > 0 && data[0].metaData.artist}
+                        </ThemedText>
+                    </Link>
                 </View>
             </View>
             <View

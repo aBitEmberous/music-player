@@ -14,20 +14,33 @@ export function CurrentTrack() {
     const metaData = useCurrentSongMetadata();
 
     return (
-        <View style={styles.container}>
+        <View style={styles.container} className={"relative"}>
             <Button
                 className={"p-0 m-0 bg-unset active:bg-unset hover:bg-unset"}
                 variant={"ghost"}
                 onPress={() => setShowFullscreenPlayer(true)}
             >
                 <View style={styles.content} className={"gap-4"}>
-                    <Image
-                        source={THUMBNAIL_PATH + metaData?.picture?.uri}
-                        style={{ width: 42, height: 42 }}
-                    />
-                    <ThemedText className={"line-clamp-1 w-[80%]"}>
-                        {metaData?.title}
-                    </ThemedText>
+                    <View className={"rounded-sm overflow-hidden"}>
+                        <Image
+                            source={THUMBNAIL_PATH + metaData?.picture?.uri}
+                            style={{ width: 36, height: 36 }}
+                        />
+                    </View>
+                    <View className={"w-full flex flex-col gap-0"}>
+                        <ThemedText
+                            type={"defaultSemiBold"}
+                            className={"line-clamp-1 w-[80%]"}
+                        >
+                            {metaData?.title}
+                        </ThemedText>
+                        <ThemedText
+                            className={"line-clamp-1 w-[80%] text-sm"}
+                            style={{ fontSize: 14 }}
+                        >
+                            {metaData?.artist}
+                        </ThemedText>
+                    </View>
                 </View>
             </Button>
         </View>

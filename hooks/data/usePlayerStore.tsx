@@ -18,6 +18,7 @@ interface PlayerStore {
     previousSong: () => void;
     nextSong: () => void;
     setSongIndex: (index: number) => void;
+    repeatCurrentSong: () => void;
 
     startPlayback: () => void;
     stopPlayback: () => void;
@@ -73,6 +74,11 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
         set((state) => ({
             currentSongIndex: index,
             currentSong: state.queue[index],
+        })),
+    repeatCurrentSong: () =>
+        set((state) => ({
+            currentSongIndex: state.currentSongIndex,
+            currentSong: state.currentSong,
         })),
 
     startPlayback: () =>

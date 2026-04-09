@@ -38,6 +38,7 @@ const MAPPING = {
     "captions.bubble.fill": "lyrics",
     ellipsis: "menu",
     "music.note.list": "library-music",
+    shuffle: "shuffle",
 } as IconMapping;
 
 /**

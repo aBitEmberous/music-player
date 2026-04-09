@@ -21,12 +21,12 @@ export function PlaylistShuffle({ songList }: PlaylistShuffleProps) {
     return (
         <Button
             className={
-                "p-6 rounded-full grow gap-2 flex flex-row justify-center w-auto"
+                "rounded-full grow gap-2 flex flex-row justify-center h-min"
             }
             variant={"secondary"}
             onPress={handleClick}
         >
-            <IconSymbol name={"shuffle"} color={color} />
+            <IconSymbol name={"shuffle"} color={color} size={32} />
         </Button>
     );
 }

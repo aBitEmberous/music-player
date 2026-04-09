@@ -43,11 +43,15 @@ export function Song({ song, songList, currentSongIndex }: SongProps) {
                 }
             >
                 <View className={"flex flex-row gap-4"}>
-                    <Image
-                        source={THUMBNAIL_PATH + song.metaData?.picture?.uri}
-                        className={"w-14 h-14 rounded-md"}
-                        style={{ width: 48, height: 48 }}
-                    />
+                    <View className={"rounded-md overflow-hidden"}>
+                        <Image
+                            source={
+                                THUMBNAIL_PATH + song.metaData?.picture?.uri
+                            }
+                            className={"w-14 h-14 rounded-md"}
+                            style={{ width: 48, height: 48 }}
+                        />
+                    </View>
 
                     <View className={"w-[75%]"}>
                         <ThemedText

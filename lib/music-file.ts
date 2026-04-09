@@ -61,7 +61,10 @@ export class MusicFile {
 
         const dir = new Directory(Paths.document, "thumbnails");
         dir.create({ idempotent: true });
-        const thumbnailFile = new File(dir, `${data.artist}-${data.title}.jpg`);
+        const thumbPath = `${data.title}-${data.artist.substring(0, 32)}.jpg`
+            .replace(/[^a-z0-9áéíóúñü \.,_]/gim, "")
+            .trim();
+        const thumbnailFile = new File(dir, thumbPath);
         thumbnailFile.create({ overwrite: true });
 
         thumbnailFile.write(

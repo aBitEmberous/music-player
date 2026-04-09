@@ -7,17 +7,13 @@ import {
 } from "react";
 import {
     AudioPlayer,
-    AudioPlaylist,
     setAudioModeAsync,
-    setIsAudioActiveAsync,
     useAudioPlayer,
     useAudioPlayerStatus,
-    useAudioPlaylist,
-    useAudioPlaylistStatus,
 } from "expo-audio";
 import { usePlayerStore } from "@/hooks/data/usePlayerStore";
-import { Paths } from "expo-file-system";
-import { SONGS_PATH } from "@/lib/constants";
+import { SONGS_PATH, THUMBNAIL_PATH } from "@/lib/constants";
+import MediaControl, { Command, PlaybackState } from "expo-media-control";
 
 interface I_PlayerContext {
     player: AudioPlayer;
@@ -37,19 +33,73 @@ export function PlayerContextProvider(props: { children: ReactNode }) {
     const startPlayback = usePlayerStore((state) => state.startPlayback);
     const stopPlayback = usePlayerStore((state) => state.stopPlayback);
     const nextSong = usePlayerStore((state) => state.nextSong);
+    const prevSong = usePlayerStore((state) => state.previousSong);
 
     // store data
     const currentSong = usePlayerStore((state) => state.currentSong);
+    const currentIndex = usePlayerStore((state) => state.currentSongIndex);
+    const queue = usePlayerStore((state) => state.queue);
     const playbackActive = usePlayerStore((state) => state.playbackActive);
 
+    // initializes the player
     useEffect(() => {
         setAudioModeAsync({
             playsInSilentMode: true,
             shouldPlayInBackground: true,
             interruptionMode: "doNotMix",
         });
+
+        async function initControls() {
+            try {
+                await MediaControl.enableMediaControls({
+                    capabilities: [
+                        Command.PLAY,
+                        Command.PAUSE,
+                        Command.NEXT_TRACK,
+                        Command.PREVIOUS_TRACK,
+                    ],
+                    compactCapabilities: [
+                        Command.PLAY,
+                        Command.NEXT_TRACK,
+                        Command.PREVIOUS_TRACK,
+                    ],
+                });
+            } catch {
+                console.error("Couldnt initialize controls :(");
+            }
+        }
+
+        initControls();
+
+        const removeListeners = MediaControl.addListener((event) => {
+            switch (event.command) {
+                case Command.PLAY: {
+                    handlePlay();
+                    break;
+                }
+
+                case Command.PAUSE: {
+                    handlePause();
+                    break;
+                }
+                case Command.NEXT_TRACK: {
+                    nextSong();
+                    break;
+                }
+                case Command.PREVIOUS_TRACK: {
+                    prevSong();
+                    break;
+                }
+            }
+        });
+
+        return () => {
+            removeListeners();
+            MediaControl.disableMediaControls();
+        };
     }, []);
 
+    // handle song updates
     useEffect(() => {
         if (!currentSong) return;
         player.replace({
@@ -61,31 +111,35 @@ export function PlayerContextProvider(props: { children: ReactNode }) {
 
     useEffect(() => {
         if (status.didJustFinish && playbackActive) {
-            nextSong();
+            if (queue[currentIndex + 1] !== undefined) {
+                nextSong();
+            }
             handlePlay();
         }
     }, [playbackActive, status.didJustFinish]);
 
-    // TODO: Fix android background playback
-    //https://expo.canny.io/feature-requests/p/expo-audio
-
-    function handlePlay() {
+    async function handlePlay() {
         if (!currentSong) return;
-
-        player.setActiveForLockScreen(true, {
-            title: currentSong.metaData.title,
-            artist: currentSong.metaData.artist,
-            albumTitle: currentSong.metaData.album,
-            artworkUrl: currentSong.metaData?.picture?.uri || "",
-        });
-
         player.play();
         startPlayback();
+
+        await MediaControl.updateMetadata({
+            title: currentSong.metaData.title,
+            artist: currentSong.metaData.artist,
+            album: currentSong.metaData.album,
+            artwork: {
+                uri: THUMBNAIL_PATH + currentSong.metaData.picture?.uri || "",
+            },
+            duration: status.duration,
+            elapsedTime: player.currentTime,
+        });
+        await MediaControl.updatePlaybackState(PlaybackState.PLAYING);
     }
 
     function handlePause() {
         player.pause();
         stopPlayback();
+        MediaControl.updatePlaybackState(PlaybackState.PAUSED);
     }
 
     return (
